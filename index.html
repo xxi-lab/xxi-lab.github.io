@@ -434,20 +434,50 @@
   }
 
   /* ── RESEARCH CARDS ── */
-  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .research-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
   .research-card {
     background: var(--bg-soft); border-radius: 8px; padding: 28px;
     border: 1px solid transparent; transition: border-color 0.15s;
+	  /* 新增：Flex 布局实现左图右文 */
+	display: flex;
+	align-items: flex-start; /* 顶部对齐，若需垂直居中可改为 center */
+	gap: 24px; /* 图片与文字之间的间距 */
   }
   .research-card:hover { border-color: var(--accent); }
-  .research-card .icon { font-size: 24px; margin-bottom: 14px; display: block; }
+  /* 新增：左侧图片样式 */
+  .research-img {
+	width: 280px; /* 图片宽度，可根据需要调整 */
+	height: 200px; /* 图片高度 */
+	object-fit: cover; /* 保持比例裁剪，防止变形 */
+	border-radius: 6px; /* 图片圆角 */
+	flex-shrink: 0; /* 防止图片在空间不足时被压缩 */
+	}
+	/* 新增：右侧内容区域占满剩余空间 */
+  .research-content {
+	flex: 1;
+	}
+  .research-card .icon { font-size: 30px; margin-bottom: 14px; display: block; }
   .research-card h3 {
-    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600;
+    font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 600;
     color: var(--text); margin-bottom: 10px;
-  }
+   }
   .research-card p {
-    font-size: 14px; color: var(--muted); line-height: 1.65;
+    font-size: 15px; color: var(--muted); line-height: 1.65;
+   }
+
+@media (max-width: 600px) {
+  .research-card {
+    flex-direction: column; /* 改为纵向排列 */
+    align-items: center;    /* 内容居中 */
   }
+  .research-img {
+    width: 100%;            /* 图片占满宽度 */
+    max-width: 300px;       /* 限制最大宽度，防止图片过大 */
+    height: auto;           /* 高度自适应 */
+    margin-bottom: 16px;    /* 图片与下方文字留点间距 */
+  }
+}
+
 
   /* ── PUBLICATIONS ── */
   .pub-item { padding: 24px 0; border-bottom: 1px solid var(--divider); }
@@ -489,12 +519,15 @@
   .person-card {
     background: var(--bg-soft); border-radius: 8px; padding: 20px;
     display: flex; flex-direction: column; gap: 4px;
+	align-items: center; text-align: center;  /* 让内容居中 */
+	width: fit-content; margin: 0 auto;
   }
   .person-avatar {
-    width: 48px; height: 48px; border-radius: 50%;
+    width: 180px; height: 225px; border-radius: 5%;
     background: var(--accent-bg); display: flex; align-items: center;
     justify-content: center; font-family: 'Syne', sans-serif;
     font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 8px;
+	object-fit: cover; object-position: top center; 
   }
   .person-name { font-size: 14px; font-weight: 500; color: var(--text); }
   .person-role { font-size: 12px; color: var(--muted); }
@@ -748,6 +781,19 @@
         <div class="home-news">
           <div class="section-label" data-en="News" data-zh="最新动态">News</div>
           <div class="news-list">
+		    
+			<div class="news-item">
+              <div class="news-date">2026.11</div>
+              <div class="news-content">
+                <span class="news-tag" data-en="New toy arrives！" data-zh="制冷机到啦！">New toy arrives</span>
+                <div class="news-title"
+                  data-en="Our new toy, dilution refrigerator arrives. We will be very very 'cool', down to 10 mK!"
+                  data-zh="我们的新玩具-稀释制冷机到货啦，我们即将变得很'cool'，直达10 mK！">
+                  We are recruiting Master and PhD students, postdocs, and RA. See Openings for details.
+                </div>
+              </div>
+            </div>
+		  
             <div class="news-item">
               <div class="news-date">2026.07</div>
               <div class="news-content">
@@ -759,6 +805,7 @@
                 </div>
               </div>
             </div>
+			
             <div class="news-item">
               <div class="news-date">2026.07</div>
               <div class="news-content">
@@ -781,7 +828,9 @@
           <!--<h2 data-en="What We Work On" data-zh="我们的研究">What We Work On</h2>-->
           <div class="research-grid">
             <div class="research-card">
-              <span class="icon">⚛️</span>
+			  <img src="photos/Membrane_1.jpg" alt="Membrane-1" class="research-img">
+			  <div class="research-content">
+              
               <h3 data-en="Ultra-low-loss hybrid phononic circuits" data-zh="超低损耗混合光-声-电芯片">Ultra-low-loss hybrid phononic circuits</h3>
               <p data-en="Our research focuses on designing ultra-low-loss phononic devices and understanding their fundamental physics. 
 							We aim to build photon-phonon integrated circuits, and heterogeneously integrate phononic devices with superconducting circuits for quantum sensing and applications. 
@@ -791,10 +840,14 @@
 							We aim to build photon-phonon integrated chips, analogous to electronic ICs, 
 							and heterogeneously integrate phononic devices with superconducting circuits for quantum sensing and applications. 
 							We also explore topological physics on phononic chip platforms.
-              </p>
-            </div>
+			   </p>
+			   </div>
+			</div>
+			
             <div class="research-card">
-              <span class="icon">🔗</span>
+			  <img src="photos/squeezing.jpg" alt="squeezing" class="research-img">
+			  <div class="research-content">
+		
               <h3 data-en="Classical and quantum sensing" data-zh="经典和量子传感">Classical and quantum sensing</h3>
               <p data-en="We will extend our high-performance phononic circuits toward various sensing applications. 
 							In particular, we aim to develop phononic interferometry and explore non-classical phononic states for enhanced sensing."
@@ -802,9 +855,13 @@
 						We will extend our high-performance phononic circuits toward various sensing applications. 
 							In particular, we aim to develop phononic interferometry and explore non-classical phononic states for enhanced sensing.
               </p>
+			  </div>
             </div>
+			
             <div class="research-card">
-              <span class="icon">🌐</span>
+			  <img src="photos/transducer_illustration.jpg" alt="transducer_illustration" class="research-img">
+			  <div class="research-content">
+        
               <h3 data-en="Quantum interconnect and memory" data-zh="量子互联与量子存储">Quantum interconnect and memory</h3>
               <p data-en="Leveraging our ultra-low-loss phononic membranes with long coherence times, 
 							we strongly couple them to optical cavities and superconducting circuits to build high-performance quantum microwave-to-optical transducers and memories for future quantum networking. 
@@ -814,9 +871,13 @@
 							we strongly couple them to optical cavities and superconducting circuits to build high-performance quantum microwave-to-optical transducers and memories for future quantum networking. 
 							We also investigate quantum acoustic dynamics.
               </p>
+			  </div>
             </div>
+			
             <div class="research-card">
-              <span class="icon">🎵</span>
+              <img src="photos/Lorentz.jpg" alt="Lorentz" class="research-img">
+			  <div class="research-content">
+			  
               <h3 data-en="Exploring New Physics" data-zh="探索更多新物理">Exploring New Physics</h3>
               <p data-en="Our phononic devices are among the best sensors for force, mass, and other physical quantities, making them an ideal platform for exploring new physics. 
 			  Potential directions include exploring the fundamental nature of optical force and studying decoherence in quantum devices."
@@ -824,6 +885,7 @@
                 Our phononic devices are among the best sensors for force, mass, and so on. 
               It is a very good plaform to explore unknown physics. For example, we can use it to explore fundamental formulation of optical force.
               </p>
+			  </div>
             </div>
           </div>
         </div>
@@ -997,7 +1059,7 @@
               </div>
             </div>
           </div>
-
+<!--
           <div class="people-group-label" data-en="Postdoctoral Researchers" data-zh="博士后研究员">Postdoctoral Researchers</div>
           <div class="people-grid">
             <div class="person-card">
@@ -1017,6 +1079,29 @@
               <div class="person-topic" data-en="Quantum acoustics" data-zh="量子声学">Quantum acoustics</div>
             </div>
           </div>
+-->		  
+		  <div class="people-group-label" data-en="Research Assistants" data-zh="研究助理">Research Assistants</div>
+          <div class="people-grid">
+            <div class="person-card">
+			  <img class="person-avatar" src="photos/jiayuxu_1.jpg" alt="Jiayu Xu">
+              <div class="person-name">Jiayu Xu · 徐佳煜</div>
+              <div class="person-role" data-en="Research Assistant" data-zh="研究助理">Research Assistant</div>
+              <!--<div class="person-topic" data-en="Quantum electromechanics" data-zh="量子电力学">Quantum electromechanics</div>-->
+			 </div> 
+			 
+			 <div class="person-card">
+			  <img class="person-avatar" src="photos/jitongguo_1.jpg" alt="Jitong Guo">
+              <div class="person-name">Jitong Guo · 郭济通</div>
+              <div class="person-role" data-en="Research Assistant" data-zh="研究助理">Research Assistant</div>
+             </div>  
+ 			 
+			 <div class="person-card">
+			  <img class="person-avatar" src="photos/yichengtao.jpg" alt="Chengyi Tao">
+              <div class="person-name">Yicheng Tao · 陶裔承</div>
+              <div class="person-role" data-en="Research Assistant" data-zh="研究助理">Research Assistant</div>
+             </div>      
+          </div>
+		  
         </div>
       </div>
 
